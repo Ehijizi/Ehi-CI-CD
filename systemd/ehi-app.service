@@ -1,0 +1,25 @@
+# Reference copy — the live unit is installed on EC2 by Terraform user_data
+# at /etc/systemd/system/ehi-app.service.
+#
+# Update package.json's "main" field or change ExecStart below if your
+# entrypoint isn't index.js.
+
+[Unit]
+Description=ehi-app Node.js application
+After=network.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/opt/ehi-app
+ExecStart=/usr/bin/node /opt/ehi-app/index.js
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=PORT=3000
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ehi-app
+
+[Install]
+WantedBy=multi-user.target
